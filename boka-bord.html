@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boka bord på MELLOW Café i Stockholm – välj antal gäster, datum och tid.">
+  <title>Boka bord | MELLOW Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boka-bord.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+  <!-- ===== Sidhuvud ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="images/logo-mellow.png" alt="MELLOW Café – till startsidan" width="480" height="268">
+      </a>
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="meny.html">Meny</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a class="nav-cta" href="boka-bord.html" aria-current="page">Boka bord</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Sidrubrik ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brödsmulor">
+          <ol>
+            <li><a href="index.html">Start</a></li>
+            <li aria-current="page">Boka bord</li>
+          </ol>
+        </nav>
+        <h1>Boka bord</h1>
+        <p>Planerar du brunch med vänner eller en längre fikastund? Boka ditt bord här, så håller vi en plats åt dig.</p>
+      </div>
+    </section>
+
+    <div class="section">
+      <div class="container booking-layout">
+
+        <!-- ===== Bokningsformulär ===== -->
+        <div>
+          <form class="booking-form" id="booking-form" action="#" method="post" novalidate>
+
+            <!-- 1. Antal gäster -->
+            <fieldset>
+              <legend><span class="step" aria-hidden="true">1</span>Hur många är ni?</legend>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="antal" value="1" required><span>1</span></label>
+                <label class="choice"><input type="radio" name="antal" value="2" checked><span>2</span></label>
+                <label class="choice"><input type="radio" name="antal" value="3"><span>3</span></label>
+                <label class="choice"><input type="radio" name="antal" value="4"><span>4</span></label>
+                <label class="choice"><input type="radio" name="antal" value="5"><span>5</span></label>
+                <label class="choice"><input type="radio" name="antal" value="6"><span>6</span></label>
+                <label class="choice"><input type="radio" name="antal" value="7"><span>7</span></label>
+                <label class="choice"><input type="radio" name="antal" value="8+"><span>8+</span></label>
+              </div>
+              <p class="notice" id="large-group-notice" role="status" hidden>
+                Är ni 8 personer eller fler? Då bokar du enklast genom att ringa oss på
+                <a href="tel:+46712345678">07-1234 56 78</a>, så ordnar vi plats tillsammans.
+              </p>
+            </fieldset>
+
+            <!-- 2. Datum -->
+            <fieldset>
+              <legend><span class="step" aria-hidden="true">2</span>Välj datum</legend>
+              <div class="calendar" id="calendar">
+                <!-- Visas om JavaScript inte är aktiverat. Ersätts av kalendern via js/boka-bord.js -->
+                <div class="field">
+                  <label for="datum-fallback">Datum</label>
+                  <input type="date" id="datum-fallback" name="datum" required>
+                </div>
+              </div>
+              <p class="selected-date" id="selected-date" aria-live="polite"></p>
+            </fieldset>
+
+            <!-- 3. Tid -->
+            <fieldset>
+              <legend><span class="step" aria-hidden="true">3</span>Välj tid</legend>
+              <div class="choice-list" id="time-list">
+                <label class="choice choice--time"><input type="radio" name="tid" value="09:00" required><span>09:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="10:00"><span>10:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="11:00"><span>11:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="12:00"><span>12:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="13:00"><span>13:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="14:00"><span>14:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="15:00"><span>15:00</span></label>
+                <label class="choice choice--time"><input type="radio" name="tid" value="16:00"><span>16:00</span></label>
+                <label class="choice choice--time weekend-only"><input type="radio" name="tid" value="17:00"><span>17:00</span></label>
+                <label class="choice choice--time weekend-only"><input type="radio" name="tid" value="18:00"><span>18:00</span></label>
+              </div>
+              <p class="hint">Sista bordsbokning är två timmar före stängning. 17:00 och 18:00 går bara att boka lördag–söndag.</p>
+            </fieldset>
+
+            <!-- 4. Uppgifter -->
+            <fieldset>
+              <legend><span class="step" aria-hidden="true">4</span>Dina uppgifter</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="namn">Namn</label>
+                  <input type="text" id="namn" name="namn" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="telefon">Telefon</label>
+                  <input type="tel" id="telefon" name="telefon" autocomplete="tel" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="epost">E-post</label>
+                <input type="email" id="epost" name="epost" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="onskemal">Önskemål <span class="optional">(valfritt)</span></label>
+                <textarea id="onskemal" name="onskemal" placeholder="T.ex. barnstol, allergier eller en lugn studieplats"></textarea>
+              </div>
+            </fieldset>
+
+            <p class="notice" id="form-error" role="alert" hidden></p>
+
+            <button class="btn" type="submit" id="submit-btn">Skicka bokning</button>
+            <p class="form-note">Detta är ett fiktivt kursprojekt – ingen riktig bokning skickas.</p>
+          </form>
+
+          <!-- Bekräftelse (visas efter skickad bokning) -->
+          <section class="confirmation" id="confirmation" tabindex="-1" hidden aria-labelledby="confirm-heading">
+            <h2 id="confirm-heading">Tack för din bokning!</h2>
+            <p>Vi ser fram emot att träffa dig på MELLOW Café. Här är en sammanfattning:</p>
+            <dl id="confirm-summary"></dl>
+            <p>Behöver du ändra något? Ring oss på <a href="tel:+46712345678">07-1234 56 78</a>.</p>
+            <a class="btn btn--outline" href="boka-bord.html">Gör en ny bokning</a>
+          </section>
+        </div>
+
+        <!-- ===== Sidokolumn ===== -->
+        <aside class="booking-aside" aria-label="Information om bokning">
+          <img src="images/brunch-pannkakor.jpg" alt="Fluffiga pannkakor med bär och lönnsirap på ett träbord i caféet." width="512" height="382">
+
+          <div class="info-box info-box--olive">
+            <h2>Bra att veta</h2>
+            <p>Vi håller bordet i 15 minuter efter bokad tid.</p>
+            <p>Är ni 8 eller fler? Ring oss på <a href="tel:+46712345678">07-1234 56 78</a>.</p>
+            <p>Du kan alltid komma in utan bokning – vi har plats för spontana besök också.</p>
+          </div>
+
+          <div class="info-box info-box--white">
+            <h2>Öppettider</h2>
+            <dl class="hours">
+              <dt>Mån–fre</dt>
+              <dd>09:00–18:00</dd>
+              <dt>Lör–sön</dt>
+              <dd>09:00–20:00</dd>
+            </dl>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== Sidfot ===== -->
+  <footer class="site-footer" id="kontakt">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>MELLOW Café</h2>
+          <p class="footer-slogan">More than coffee, it's a feeling.</p>
+        </div>
+        <div>
+          <h3>Öppettider</h3>
+          <p>Mån–fre 09:00–18:00</p>
+          <p>Lör–sön 09:00–20:00</p>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <address>
+            <p>Stockholmsvägen 23, 111 22 Stockholm</p>
+            <p><a href="mailto:kontakt@mellowcafe.se">kontakt@mellowcafe.se</a></p>
+            <p><a href="tel:+46712345678">07-1234 56 78</a></p>
+          </address>
+        </div>
+        <nav aria-label="Sidfotsmeny">
+          <h3>Sidor</h3>
+          <ul>
+            <li><a href="index.html">Start</a></li>
+            <li><a href="meny.html">Meny</a></li>
+            <li><a href="om-oss.html">Om oss</a></li>
+            <li><a href="boka-bord.html">Boka bord</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-bottom">© 2026 MELLOW Café · Fiktivt kursprojekt. Bilder: AI-genererade med ChatGPT (OpenAI), november 2026.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
